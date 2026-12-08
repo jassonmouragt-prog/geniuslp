@@ -61,7 +61,7 @@ h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;text-wrap:balance;ma
 .hero h1{font-size:clamp(36px,5.4vw,62px);letter-spacing:-.03em;background:linear-gradient(180deg,#fff 30%,#f0dcb0);-webkit-background-clip:text;background-clip:text;color:transparent}
 .tag{display:inline-block;padding:6px 14px;border:1px solid rgba(226,182,90,.4);border-radius:999px;color:var(--lime);font-size:14px;font-weight:600;margin-bottom:20px}
 .proof{display:flex;flex-wrap:wrap;gap:22px;margin:26px 0 30px}.proof div{font-size:14px;color:#d6c3a0}.proof b{display:block;font:800 28px Sora,sans-serif;color:#fff}
-.atlas{position:relative;aspect-ratio:1/1;max-width:560px;width:100%;margin-inline:auto}.atlas svg{width:100%;height:100%;overflow:visible}#three{position:absolute;inset:-8%;z-index:1}#three canvas{width:100%!important;height:100%!important;display:block}.atlas.on>svg{visibility:hidden}.tl{position:absolute;left:0;top:0;padding:5px 12px;border-radius:99px;background:rgba(14,26,43,.78);border:1px solid rgba(226,182,90,.5);color:#f7efe0;font:600 12.5px Inter,sans-serif;white-space:nowrap;pointer-events:none;backdrop-filter:blur(6px);will-change:transform;transition:opacity .4s}.tw{animation:tw 3s ease-in-out infinite}@keyframes tw{50%{opacity:.1}}.chip text{font:600 12.5px Inter,sans-serif;fill:#f7efe0;letter-spacing:.02em}
+.atlas{position:relative;aspect-ratio:1/1;max-width:560px;width:100%;margin-inline:auto}.atlas svg{width:100%;height:100%;overflow:visible}#three{position:absolute;inset:-14%;z-index:1}#three canvas{width:100%!important;height:100%!important;display:block}.atlas.on>svg{visibility:hidden}.tl.sm{font-size:11px;padding:3px 9px}.tl{position:absolute;left:0;top:0;padding:5px 12px;border-radius:99px;background:rgba(14,26,43,.78);border:1px solid rgba(226,182,90,.5);color:#f7efe0;font:600 12.5px Inter,sans-serif;white-space:nowrap;pointer-events:none;backdrop-filter:blur(6px);will-change:transform;transition:opacity .4s}.tw{animation:tw 3s ease-in-out infinite}@keyframes tw{50%{opacity:.1}}.chip text{font:600 12.5px Inter,sans-serif;fill:#f7efe0;letter-spacing:.02em}
 .atlas g{transform-box:fill-box;transform-origin:center}
 .spin{animation:rot 60s linear infinite;transform-origin:250px 250px!important;transform-box:view-box!important}.spinr{animation:rot 40s linear infinite reverse;transform-origin:250px 250px!important;transform-box:view-box!important}@keyframes rot{to{transform:rotate(360deg)}}
 .fl{animation:fl 4.3s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-10px)}}
@@ -396,7 +396,7 @@ const box=document.getElementById('three');
 if(window.THREE&&box){try{
 const atlas=box.parentElement,red=false;
 const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;box.appendChild(R.domElement);
-const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(38,1,.1,100);C.position.set(0,0,16.5);
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(38,1,.1,100);C.position.set(0,0,22.5);
 S.add(new THREE.AmbientLight(0x8090b0,.55));const k=new THREE.DirectionalLight(0xfff1d0,1.3);k.position.set(5,6,8);S.add(k);
 const pl=new THREE.PointLight(0xe2b65a,2.2,22);S.add(pl);const rim=new THREE.DirectionalLight(0x6f86c9,.7);rim.position.set(-6,-3,-4);S.add(rim);
 const gold=new THREE.MeshStandardMaterial({color:0xe2b65a,metalness:.85,roughness:.28,emissive:0x2a1a05});
@@ -423,6 +423,23 @@ const heart=new THREE.Mesh(new THREE.ExtrudeGeometry(hs,{depth:.4,bevelEnabled:t
 const bac=new THREE.Group();const bm=new THREE.MeshStandardMaterial({color:0xf0cd80,metalness:.5,roughness:.35});
 const body=new THREE.Mesh(new THREE.CylinderGeometry(.32,.32,1,32),bm);body.rotation.z=Math.PI/2;bac.add(body);[-.5,.5].forEach(x=>{const e=new THREE.Mesh(new THREE.SphereGeometry(.32,32,20),bm);e.position.x=x;bac.add(e)});
 const flag=new THREE.Line(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:0xf0cd80}));bac.add(flag);
+// OUTER: módulos adicionais em segunda órbita
+const sph=(r,m,x=0,y=0,z=0)=>{const o=new THREE.Mesh(new THREE.SphereGeometry(r,24,16),m);o.position.set(x,y,z);return o};
+const bnd=(a,b,r,m)=>{const v=b.clone().sub(a),c=new THREE.Mesh(new THREE.CylinderGeometry(r,r,v.length(),10),m);c.position.copy(a).add(b).multiplyScalar(.5);c.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v.normalize());return c};
+const OUT=[];
+{const g=new THREE.Group(),n=1400,pp=new Float32Array(n*3),cc=new Float32Array(n*3),c1=new THREE.Color(0xfff4d6),c2=new THREE.Color(0xc9963f);
+ for(let i=0;i<n;i++){const arm=i%3,t=Math.random(),a=t*7+arm*2.09,r=t*1.25+.05,j=(1-t)*.18;pp.set([Math.cos(a)*r+(Math.random()-.5)*j*2,(Math.random()-.5)*.08,Math.sin(a)*r+(Math.random()-.5)*j*2],i*3);const c=c1.clone().lerp(c2,t);cc.set([c.r,c.g,c.b],i*3)}
+ const ge=new THREE.BufferGeometry();ge.setAttribute('position',new THREE.BufferAttribute(pp,3));ge.setAttribute('color',new THREE.BufferAttribute(cc,3));
+ g.add(new THREE.Points(ge,new THREE.PointsMaterial({size:.045,vertexColors:true,transparent:true,opacity:.95,depthWrite:false})));g.add(sph(.18,new THREE.MeshBasicMaterial({color:0xfff4d6})));g.rotation.x=.5;g.userData.k='gal';OUT.push([g,'Origem do Universo'])}
+{const g=new THREE.Group();g.add(sph(.4,gold));for(let i=0;i<3;i++){const p=new THREE.Group();p.rotation.set(Math.PI/2+i*.9,i*1.05,0);const r=new THREE.Mesh(new THREE.TorusGeometry(1.1,.018,8,90),pale);p.add(r);const e=sph(.1,white);e.userData.e=i;p.add(e);g.add(p)}g.userData.k='atom';OUT.push([g,'Química Geral'])}
+{const g=new THREE.Group(),bm=new THREE.MeshStandardMaterial({color:0xefe2c8,transparent:true,opacity:.5});for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++)for(let z=-1;z<=1;z++){const p=new THREE.Vector3(x,y,z).multiplyScalar(.5);g.add(sph((x+y+z)%2?.13:.2,(x+y+z)%2?white:gold,p.x,p.y,p.z));if(x<1)g.add(bnd(p,p.clone().add(new THREE.Vector3(.5,0,0)),.025,bm));if(y<1)g.add(bnd(p,p.clone().add(new THREE.Vector3(0,.5,0)),.025,bm));if(z<1)g.add(bnd(p,p.clone().add(new THREE.Vector3(0,0,.5)),.025,bm))}g.userData.k='cry';OUT.push([g,'Química Inorgânica'])}
+{const g=new THREE.Group(),pts=[];for(let i=0;i<30;i++){const t=i/29*Math.PI*4;pts.push(new THREE.Vector3(Math.sin(t)*.7+Math.sin(t*2.3)*.2,(i/29-.5)*1.7,Math.cos(t)*.55))}g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),160,.08,10),gold));pts.forEach((p,i)=>{if(i%3==0)g.add(sph(.11,i%2?pale:white,p.x,p.y,p.z))});g.userData.k='prot';OUT.push([g,'Bioquímica Estrutural'])}
+{const g=new THREE.Group(),m=new THREE.MeshStandardMaterial({color:0xe2b65a,metalness:.7,roughness:.3});const c=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,1.1,32,1,true),m);c.rotation.z=Math.PI/2;g.add(c,sph(.5,m,-.55),sph(.5,m,.55));for(let i=0;i<5;i++){const t=new THREE.Mesh(new THREE.TorusGeometry(.34,.035,6,30,Math.PI),pale);t.position.x=-.7+i*.35;t.rotation.y=Math.PI/2;t.rotation.x=i%2?0:Math.PI;t.position.z=.02;g.add(t)}for(let i=0;i<6;i++){const p=sph(.06,white);p.userData.atp=i;g.add(p)}g.userData.k='mito';OUT.push([g,'Bioquímica Metabólica'])}
+{const g=new THREE.Group(),hg=new THREE.CylinderGeometry(.34,.34,.3,6),nv=new THREE.MeshStandardMaterial({color:0x2b3a5a,metalness:.4,roughness:.4});[[0,0],[.62,0],[-.62,0],[.31,.54],[-.31,.54],[.31,-.54],[-.31,-.54]].forEach(([x,y],i)=>{const h=new THREE.Mesh(hg,nv);h.rotation.x=Math.PI/2;h.position.set(x,y,0);h.userData.h=Math.hypot(x,y);g.add(h);const n=sph(.11,gold,x,y,.17);n.userData.h=Math.hypot(x,y);n.userData.n=1;g.add(n)});g.userData.k='tis';OUT.push([g,'Histologia'])}
+{const g=new THREE.Group(),mm=new THREE.MeshPhysicalMaterial({color:0x3a4a6c,transparent:true,opacity:.55,clearcoat:1});[-1,1].forEach(sd=>{const c=new THREE.Group();c.add(sph(.55,mm));c.add(sph(.22,gold));c.userData.sd=sd;g.add(c)});g.userData.k='div';OUT.push([g,'Citologia'])}
+OUT.forEach(([g])=>{g.scale.setScalar(.62);W.add(g)});
+const oring=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(Array.from({length:200},(_,j)=>{const a=j/200*Math.PI*2;return new THREE.Vector3(Math.cos(a)*6.5,-Math.sin(a)*3.1,Math.sin(a)*3.4)})),new THREE.LineBasicMaterial({color:0xe2b65a,transparent:true,opacity:.16}));W.add(oring);
+
 const nodes=[[mol,-3.6,2.4,.6],[dna,3.7,2.1,-.4],[cell,0,0,0],[heart,2.7,-2.9,.5],[bac,-3.3,-2.4,-.3]];
 const LP=20,w=Math.PI*2/LP,CY=[[2,3],[3,2],[1,2],[2,1],[3,4]];nodes.forEach((n,i)=>{if(i!==2)W.add(n[0]);n.push(i*1.3,CY[i][0],CY[i][1])});
 // anéis e estrelas
@@ -436,13 +453,20 @@ const lines=L.map(()=>{const l=new THREE.Line(new THREE.BufferGeometry(),new THR
 const P=Array.from({length:16},(_,i)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.06,10,8),new THREE.MeshBasicMaterial({color:i%2?0xe2b65a:0xfff4d6,transparent:true}));W.add(m);return{m,l:i%L.length,o:i/16,n:8}});
 // rótulos
 const names=["Química","Genética","Célula","Fisiologia","Microbiologia"],offs=[1.25,2.35,2.35,1.15,.85];
-const tags=names.map(n=>{const d=document.createElement('div');d.className='tl';d.textContent=n;atlas.appendChild(d);return d});
+const tags=names.map(n=>{const d=document.createElement('div');d.className='tl';d.textContent=n;atlas.appendChild(d);return d});const otags=OUT.map(([,n])=>{const d=document.createElement('div');d.className='tl sm';d.textContent=n;atlas.appendChild(d);return d});
 let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
 const size=()=>{const w=box.clientWidth,h=box.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()};new ResizeObserver(size).observe(box);size();
 const clk=new THREE.Clock(),v3=new THREE.Vector3(),curves=[];let last=0;
 const frame=()=>{const T=red?0:clk.getElapsedTime()%LP;
  W.rotation.y+=((mx*.3)-W.rotation.y)*.04;W.rotation.x+=((my*.2)-W.rotation.x)*.04;
  const SL={0:0,1:1,3:2,4:3};nodes.forEach((n,i)=>{const o=n[0];if(i===2){o.position.set(0,Math.sin(T*w*2)*.12,0);return}const a=SL[i]*Math.PI/2+.6+T*w;o.position.set(Math.cos(a)*3.9,-Math.sin(a)*1.9+Math.sin(T*w*4+i)*.15,Math.sin(a)*2.2)});
+ OUT.forEach(([g],i)=>{const a=-(i/OUT.length)*Math.PI*2+.3-T*w;g.position.set(Math.cos(a)*6.5,-Math.sin(a)*3.1+Math.sin(T*w*3+i)*.12,Math.sin(a)*3.4);const k=g.userData.k;
+  if(k==='gal')g.rotation.y=T*w*2;else if(k==='atom'){g.rotation.y=T*w;g.traverse(c=>{if(c.userData.e!==undefined){const b=T*w*(4+c.userData.e*2);c.position.set(Math.cos(b)*1.1,Math.sin(b)*1.1,0)}})}
+  else if(k==='cry')g.rotation.set(T*w,T*w*2,0);else if(k==='prot')g.rotation.y=T*w*2;
+  else if(k==='mito'){g.rotation.set(Math.sin(T*w*2)*.4,T*w,0);g.traverse(c=>{if(c.userData.atp!==undefined){const b=c.userData.atp*1.05+T*w*4;c.position.set(Math.cos(b)*1.35,Math.sin(b*2)*.3,Math.sin(b)*.7)}})}
+  else if(k==='tis'){g.rotation.y=Math.sin(T*w*2)*.7;g.traverse(c=>{if(c.userData.h!==undefined)c.position.z=(c.userData.n?.17:0)+Math.sin(T*w*6-c.userData.h*3)*.12})}
+  else if(k==='div'){const d=(Math.sin(T*w*2)+1)/2;g.children.forEach(c=>{c.position.x=c.userData.sd*(.05+d*.42);c.scale.setScalar(1-d*.18)});g.rotation.z=Math.sin(T*w)*.4;g.rotation.y=T*w}
+ });
  mol.rotation.set(T*w,T*w*2,0);dna.rotation.y=T*w*3;dna.rotation.z=.25+Math.sin(T*w*2)*.1;
  const b=1+Math.max(0,Math.sin(T*w*16))**8*.18;heart.scale.setScalar(.62*b);heart.rotation.y=Math.sin(T*w*2)*.5;
  bac.rotation.set(Math.sin(T*w*3)*.3,T*w*2,Math.sin(T*w*4)*.25);const fp=[];for(let i=0;i<=24;i++){const u=i/24;fp.push(new THREE.Vector3(.8+u*1.1,Math.sin(u*9-T*w*30)*.14*u,Math.cos(u*9-T*w*30)*.1*u))}flag.geometry.setFromPoints(fp);
@@ -455,6 +479,7 @@ const frame=()=>{const T=red?0:clk.getElapsedTime()%LP;
  R.render(S,C);
  const bw=box.clientWidth,bh=box.clientHeight,ox=box.offsetLeft,oy=box.offsetTop;
  nodes.forEach((n,i)=>{v3.copy(n[0].position);v3.y+=i===4?-offs[i]:offs[i];W.localToWorld(v3);v3.project(C);tags[i].style.opacity=i===2?1:(n[0].position.z<-.3?.35:1);tags[i].style.zIndex=n[0].position.z<0?0:2;tags[i].style.transform=`translate(${(ox+(v3.x+1)/2*bw).toFixed(1)}px,${(oy+(1-v3.y)/2*bh).toFixed(1)}px) translate(-50%,-50%)`});
+ OUT.forEach(([g],i)=>{v3.copy(g.position);v3.y+=.95;W.localToWorld(v3);v3.project(C);const t=otags[i];t.style.opacity=g.position.z<-.5?.3:1;t.style.zIndex=g.position.z<0?0:2;t.style.transform=`translate(${(ox+(v3.x+1)/2*bw).toFixed(1)}px,${(oy+(1-v3.y)/2*bh).toFixed(1)}px) translate(-50%,-50%)`});
  if(!red)requestAnimationFrame(frame)};
 frame();atlas.classList.add('on');
 }catch(e){console.warn(e)}}
