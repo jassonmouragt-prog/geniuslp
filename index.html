@@ -29,7 +29,7 @@ h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;text-wrap:balance;ma
 <style>
 .top{position:sticky;top:0;z-index:20;background:rgba(14,26,43,.92);backdrop-filter:blur(10px);color:#fff;font-size:14px}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,18px);flex-wrap:wrap}
-.logo{font:800 20px Sora,sans-serif;letter-spacing:-.02em}.logo b{color:var(--lime)}
+.logo{font:800 26px Sora,sans-serif;letter-spacing:-.02em;white-space:nowrap}.logo .lc{font-weight:600;color:#efe2c8}.logo b{color:var(--lime)}
 .top{border-bottom:1px solid rgba(226,182,90,.35)}
 .top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,#f5dc9c,transparent);background-size:40% 100%;background-repeat:no-repeat;animation:scan 3.5s linear infinite}
 @keyframes scan{from{background-position:-40% 0}to{background-position:140% 0}}
@@ -43,11 +43,11 @@ h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;text-wrap:balance;ma
 .dg.sec b{animation:tickp 1s ease-in-out infinite}@keyframes tickp{0%{transform:scale(1.18);color:#fff4d6}40%,100%{transform:scale(1)}}
 .dg b{display:inline-block}.sep{color:#e2b65a;font-weight:800;animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:.2}}
 .tbtn{margin-left:8px;padding:9px 16px;border-radius:999px;background:linear-gradient(135deg,#f5dc9c,#d4a548 55%,#b88a33);color:#1c1407;font:800 13px Sora,sans-serif;text-decoration:none;white-space:nowrap}
-@media(max-width:760px){.tbtn,.lbl{display:none}.lbs{display:inline}.sep{display:none}.dg{min-width:36px;padding:4px 5px}.dg b{font-size:15px}.tmini{gap:4px;padding:5px 5px 5px 10px}.logo{font-size:18px}}
+@media(max-width:760px){.tbtn,.lbl{display:none}.lbs{display:inline}.sep{display:none}.dg{min-width:36px;padding:4px 5px}.dg b{font-size:15px}.tmini{gap:4px;padding:5px 5px 5px 10px}.logo{font-size:21px}}
 @media(max-width:380px){.live{display:none}}
 </style>
 <header class="top"><div class="wrap">
-  <div class="logo">Ge<b>N</b>i<b>US</b></div>
+  <div class="logo"><span class="lc">Curso</span> Ge<b>N</b>i<b>US</b></div>
   <div class="tmini">
     <span class="live"><i></i><span class="lbl">Oferta encerra em</span><span class="lbs">Acaba em</span></span>
     <span class="dg"><b data-cd="d">--</b><small>d</small></span><span class="sep">:</span><span class="dg"><b data-cd="h">--</b><small>h</small></span><span class="sep">:</span><span class="dg"><b data-cd="m">--</b><small>m</small></span><span class="sep">:</span><span class="dg sec"><b data-cd="s">--</b><small>s</small></span>
