@@ -281,7 +281,7 @@ h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;text-wrap:balance;ma
 </style>
 <section class="band dark offer" id="oferta"><div class="wrap" style="text-align:center">
   <h2>Garanta sua vaga na última turma antes do reajuste</h2>
-  <p class="lead mut" style="margin-inline:auto">Oferta válida até 09/12/2026 às 23h59 ou enquanto houver vagas.</p>
+  <p class="lead mut" style="margin-inline:auto">Oferta válida até 25/12/2026 às 23h59 ou enquanto houver vagas.</p>
   <div class="card">
     <div class="cd" aria-label="Tempo restante da oferta"><div><b data-cd="d">--</b><span>dias</span></div><div><b data-cd="h">--</b><span>horas</span></div><div><b data-cd="m">--</b><span>min</span></div><div><b data-cd="s">--</b><span>seg</span></div></div>
     <ul>
@@ -295,7 +295,7 @@ h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;text-wrap:balance;ma
     <div>por apenas 12x de</div>
     <div class="inst"><small>R$</small> 36,09</div>
     <div class="cash">ou R$ 348,95 à vista</div>
-    <a class="btn" href="https://pay.hotmart.com/V76832113U?checkoutMode=6&off=ejgm19vv&offDiscount=PARIS&hotfeature=51">Quero ser GeNiUS →</a>
+    <a class="btn" href="https://pay.hotmart.com/V76832113U?checkoutMode=6&off=ejgm19vv&offDiscount=PARIS">Quero ser GeNiUS →</a>
     <div class="trust"><span>🔒 Pagamento seguro</span><span>Cartão, Pix e boleto</span><span>Acesso imediato</span></div>
   </div>
 </div></section>
@@ -363,7 +363,7 @@ footer{padding:28px max(5vw,18px) 100px;text-align:center;font-size:13px;color:v
   <a class="btn" href="#oferta">Quero ser GeNiUS →</a>
 </div></section>
 <footer>© 2026 Curso GeNiUS · Profª Mestre Luana Lima. Todos os direitos reservados.</footer>
-<div class="sticky"><small>12x de<b>R$ 36,09</b></small><a class="btn" href="https://pay.hotmart.com/V76832113U?checkoutMode=6&off=ejgm19vv&offDiscount=PARIS&hotfeature=51">Quero ser GeNiUS</a></div>
+<div class="sticky"><small>12x de<b>R$ 36,09</b></small><a class="btn" href="https://pay.hotmart.com/V76832113U?checkoutMode=6&off=ejgm19vv&offDiscount=PARIS">Quero ser GeNiUS</a></div>
 
 <script>
 {
@@ -393,7 +393,7 @@ const frame=now=>{const T=now/1000,dt=Math.min(.05,(now-last)/1000);last=now;
  P.forEach(p=>{p.t+=p.v*dt;if(p.t>1){p.t=0;p.l=Math.floor(Math.random()*L.length)}const[A,C,B]=ctl[p.l],u=1-p.t,x=u*u*A[0]+2*u*p.t*C[0]+p.t*p.t*B[0],y=u*u*A[1]+2*u*p.t*C[1]+p.t*p.t*B[1];p.c.setAttribute('cx',x.toFixed(1));p.c.setAttribute('cy',y.toFixed(1));p.c.setAttribute('opacity',Math.sin(p.t*Math.PI).toFixed(2))});
  dna(red?0:T);if(!red)requestAnimationFrame(frame)};
 requestAnimationFrame(frame);}
-const end=new Date('2026-12-09T23:59:00-03:00').getTime(),p=n=>String(n).padStart(2,'0');
+const end=new Date('2026-12-25T23:59:00-03:00').getTime(),p=n=>String(n).padStart(2,'0');
 const tick=()=>{let t=Math.max(0,end-Date.now());const d=Math.floor(t/864e5),h=Math.floor(t/36e5)%24,m=Math.floor(t/6e4)%60,s=Math.floor(t/1e3)%60;
 const set=(k,v)=>document.querySelectorAll(`[data-cd="${k}"]`).forEach(e=>e.textContent=v);
 set('d',p(d));set('h',p(h));set('m',p(m));set('s',p(s));set('short',t?`${d}d ${p(h)}h ${p(m)}m ${p(s)}s`:'Encerrada');};
